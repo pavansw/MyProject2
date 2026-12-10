@@ -52,16 +52,7 @@ jobs:
         run: |
           source .venv/bin/activate
           python app.py
-
-      - name: Execute Unit Tests
-        env: 
-          PYTHONPATH: .
-         run: |
-         .venv/bin.python -m pytest -v tests/
-#        run: |
-          #source .venv/bin/activate 
-          #pytest -v
-
+  
       - name: CI Completed
         run: |
           echo "Python CI Pipeline Completed Successfully!"

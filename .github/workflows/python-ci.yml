@@ -1,0 +1,65 @@
+name: Python CI - Cloud Self Hosted Runner
+
+on:
+  push:
+    branches:
+      - master
+
+  pull_request:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-build-and-test:
+
+    name: Python CI on Cloud LAB
+
+    runs-on: [self-hosted, linux, x64, cloud-ubuntu]
+
+    steps:
+
+      - name: Show Runner Information
+        run: |
+          echo "Running on EC2 Self Hosted Runner"
+          echo "Hostname:"
+          hostname
+
+          echo "Operating System:"
+          cat /etc/os-release
+
+          echo "Python Version:"
+          python3 --version
+
+          echo "Current User:"
+          whoami
+
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Create Python Virtual Environment
+        run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run Python Application
+        run: |
+          source .venv/bin/activate
+          python app.py
+
+      - name: Execute Unit Tests
+        run: |
+          source .venv/bin/activate
+          pytest -v
+
+      - name: CI Completed
+        run: |
+          echo "Python CI Pipeline Completed Successfully!"
+          echo "Executed by EC2 Self Hosted Runner"
+          hostname

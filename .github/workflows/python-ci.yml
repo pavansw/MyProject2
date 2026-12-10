@@ -54,8 +54,10 @@ jobs:
           python app.py
 
       - name: Execute Unit Tests
-        env: PYTHONPATH: .
-         run: .venv/bin.python -m pytest -v tests/
+        env: 
+          PYTHONPATH: .
+         run: |
+         .venv/bin.python -m pytest -v tests/
 #        run: |
           #source .venv/bin/activate 
           #pytest -v
